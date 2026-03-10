@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "schema_version": "0.4.0",
+    "esaa_version": "0.4.x",
+    "generated_by": "esaa.project",
+    "source_event_store": ".roadmap/activity.jsonl",
+    "updated_at": "2026-03-10T13:20:46Z"
+  },
+  "lessons": [],
+  "indexes": {
+    "by_task_kind": {},
+    "by_enforcement_applies_to": {},
+    "by_status": {}
+  }
+}

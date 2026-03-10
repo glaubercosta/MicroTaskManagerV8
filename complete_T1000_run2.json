@@ -1,0 +1,30 @@
+{
+  "file_updates": [
+    {
+      "path": "docs/spec/T-1000.md",
+      "content": "# T-1000 - Frontend Remediation Specification (Cycle RUN-0002)\n\n## Contexto\nA implementacao anterior atendeu regras de backend, mas nao cobriu a secao 4 de visao geral do produto no frontend.\nEste ciclo corrige o gap por meio de uma interface unica de checklist hierarquico integrada a API.\n\n## Problema\nA secao 4 exige uma experiencia completa com:\n- formulario para criar tarefa;\n- listagem hierarquica;\n- acao de concluir/reabrir;\n- acao de editar;\n- acao de excluir;\n- acao de adicionar subtarefa quando permitido.\n\nNo estado atual, o frontend existe apenas como README e nao entrega o comportamento esperado.\n\n## Objetivo do ciclo\nEntregar frontend funcional em `src/frontend` para cumprir a secao 4, preservando as regras do backend ja validadas.\n\n## Escopo funcional\n1. Formulario para criar tarefa raiz.\n2. Seletor de pai para criar subtarefa apenas ate depth 2.\n3. Listagem hierarquica com children.\n4. Toggle de status concluido por item.\n5. Edicao de titulo e descricao.\n6. Exclusao de item.\n7. Acao de adicionar subtarefa no card quando `depth < 2`.\n8. Feedback de erro e carregamento.\n\n## Escopo tecnico\n- Frontend React (Vite) em `src/frontend`.\n- Integracao via API REST em `/tasks`.\n- Ajuste de CORS no backend para desenvolvimento local.\n- Sem alterar regras de negocio ja definidas no backend.\n\n## Criterios de aceitacao\n- CA1: UI unica com create/list/edit/delete/toggle/add-subtask.\n- CA2: Hierarquia visual clara por niveis.\n- CA3: Bloqueio visual de subtarefa quando depth = 2.\n- CA4: Integracao funcional com API local.\n- CA5: Documento de QA com evidencias do ciclo."
+    }
+  ],
+  "activity_event": {
+    "action": "complete",
+    "task_id": "T-1000",
+    "discovery_evidence": {
+      "assumptions": [
+        "React + Vite remains compatible with requirements and current repo organization."
+      ],
+      "critical_questions": [
+        "How to apply ESAA cycle without violating done immutability of prior run? Resolved by reinit + fresh run."
+      ],
+      "unknowns": [
+        "Frontend stack details were underspecified in the initial run."
+      ]
+    },
+    "prior_status": "in_progress",
+    "verification": {
+      "checks": [
+        "Spec now defines explicit frontend behavior and acceptance criteria for section 4."
+      ]
+    },
+    "notes": "Specification updated to define full frontend remediation cycle for section 4."
+  }
+}

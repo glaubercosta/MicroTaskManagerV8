@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "schema_version": "0.4.0",
+    "esaa_version": "0.4.x",
+    "immutable_done": true,
+    "master_correlation_id": "CID-FRONTEND-GAP-0002",
+    "run": {
+      "run_id": "RUN-0002",
+      "status": "success",
+      "last_event_seq": 37,
+      "projection_hash_sha256": "6546f6334cede47d93deac655d4194e4870135829c670a6def46b5f4693efe50",
+      "verify_status": "ok"
+    },
+    "updated_at": "2026-03-10T13:20:46Z"
+  },
+  "project": {
+    "name": "esaa-core",
+    "audit_scope": ".roadmap/"
+  },
+  "tasks": [
+    {
+      "task_id": "T-1000",
+      "task_kind": "spec",
+      "title": "Create initial ESAA spec document",
+      "description": "Produce the initial specification artifact for the ESAA core baseline.",
+      "status": "done",
+      "depends_on": [],
+      "targets": [
+        "spec-core"
+      ],
+      "outputs": {
+        "files": [
+          "docs/spec/T-1000.md"
+        ]
+      },
+      "immutability": {
+        "done_is_immutable": true
+      },
+      "assigned_to": "agent-spec",
+      "started_at": "2026-03-10T13:15:53Z",
+      "verification": {
+        "checks": [
+          "Spec now defines explicit frontend behavior and acceptance criteria for section 4."
+        ]
+      },
+      "completed_at": "2026-03-10T13:15:54Z"
+    },
+    {
+      "task_id": "T-1010",
+      "task_kind": "impl",
+      "title": "Create initial implementation artifact",
+      "description": "Produce the initial implementation artifact that follows the approved specification.",
+      "status": "done",
+      "depends_on": [
+        "T-1000"
+      ],
+      "targets": [
+        "impl-core"
+      ],
+      "outputs": {
+        "files": [
+          "src/T-1010.txt"
+        ]
+      },
+      "immutability": {
+        "done_is_immutable": true
+      },
+      "assigned_to": "agent-impl",
+      "started_at": "2026-03-10T13:17:27Z",
+      "verification": {
+        "checks": [
+          "Frontend source files created under src/frontend with complete CRUD UI flow.",
+          "Backend updated with CORS for local frontend integration."
+        ]
+      },
+      "completed_at": "2026-03-10T13:17:28Z"
+    },
+    {
+      "task_id": "T-1020",
+      "task_kind": "qa",
+      "title": "Create initial QA report",
+      "description": "Produce the initial QA evidence artifact validating the implementation baseline.",
+      "status": "done",
+      "depends_on": [
+        "T-1010"
+      ],
+      "targets": [
+        "qa-core"
+      ],
+      "outputs": {
+        "files": [
+          "docs/qa/T-1020.md"
+        ]
+      },
+      "immutability": {
+        "done_is_immutable": true
+      },
+      "assigned_to": "agent-qa",
+      "started_at": "2026-03-10T13:20:45Z",
+      "verification": {
+        "checks": [
+          "pytest tests/test_tasks_api.py passes (4 passed).",
+          "npm --prefix src/frontend run build completed successfully."
+        ]
+      },
+      "completed_at": "2026-03-10T13:20:46Z"
+    }
+  ],
+  "indexes": {
+    "by_status": {
+      "done": 3
+    },
+    "by_kind": {
+      "impl": 1,
+      "qa": 1,
+      "spec": 1
+    }
+  }
+}

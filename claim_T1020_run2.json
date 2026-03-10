@@ -1,0 +1,8 @@
+{
+  "activity_event": {
+    "task_id": "T-1020",
+    "action": "claim",
+    "prior_status": "todo",
+    "notes": "Starting QA validation for frontend remediation cycle."
+  }
+}

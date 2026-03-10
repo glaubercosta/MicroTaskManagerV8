@@ -1,0 +1,12 @@
+{
+  "activity_event": {
+    "action": "review",
+    "task_id": "T-1010",
+    "prior_status": "review",
+    "notes": "Implementation remediation approved for frontend scope.",
+    "tasks": [
+      "T-1010"
+    ],
+    "decision": "approve"
+  }
+}

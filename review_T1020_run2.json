@@ -1,0 +1,12 @@
+{
+  "activity_event": {
+    "action": "review",
+    "task_id": "T-1020",
+    "prior_status": "review",
+    "notes": "QA approved for frontend remediation cycle.",
+    "tasks": [
+      "T-1020"
+    ],
+    "decision": "approve"
+  }
+}
