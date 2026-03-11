@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 function flatten(tasks) {
   return tasks.flatMap((t) => [t, ...flatten(t.children || [])]);
@@ -15,18 +15,30 @@ function Node({ task, refresh }) {
   const [showChild, setShowChild] = useState(false);
   const [childTitle, setChildTitle] = useState("");
   const [childDescription, setChildDescription] = useState("");
+  const [error, setError] = useState("");
 
   async function patch(payload) {
-    await fetch(`${API}/tasks/${task.id}`, {
+    const res = await fetch(`${API}/tasks/${task.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.detail || "Failed to update task.");
+      return;
+    }
+    setError("");
     await refresh();
   }
 
   async function remove() {
-    await fetch(`${API}/tasks/${task.id}`, { method: "DELETE" });
+    const res = await fetch(`${API}/tasks/${task.id}`, { method: "DELETE" });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.detail || "Failed to delete task.");
+      return;
+    }
     await refresh();
   }
 
@@ -60,6 +72,8 @@ function Node({ task, refresh }) {
         </label>
         <small>Level {task.depth}</small>
       </div>
+
+      {error ? <p className="error">{error}</p> : null}
 
       {showEdit ? (
         <form

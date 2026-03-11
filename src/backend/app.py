@@ -34,8 +34,8 @@ def _ensure_db() -> None:
 
 @contextmanager
 def _db() -> Any:
-    _ensure_db()
     conn = sqlite3.connect(DB_PATH)
+    conn.execute("PRAGMA foreign_keys = ON")
     conn.row_factory = sqlite3.Row
     try:
         yield conn
@@ -118,16 +118,18 @@ def _serialize(conn: sqlite3.Connection, task: TaskRecord) -> dict[str, Any]:
 
 app = FastAPI(title="MicroTaskManagerV8")
 
+_ensure_db()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Content-Type"],
 )
 
 
-@app.post("/tasks")
+@app.post("/tasks", status_code=201)
 def create_task(payload: TaskCreate) -> dict[str, Any]:
     with _db() as conn:
         depth = 0
